@@ -1,1 +1,588 @@
-hello!!!!!!!!
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聖誕貓咪祝福</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #fff8ea;
+      --red: #b9323a;
+      --deep-red: #8f1d2b;
+      --green: #2f7a5b;
+      --gold: #f4c96b;
+      --cat: #f3ad61;
+      --cat-light: #ffe1a8;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Trebuchet MS", "Microsoft JhengHei", sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255,255,255,.12), transparent 24rem),
+        linear-gradient(145deg, #153f35 0%, #1d5a48 58%, #153f35 100%);
+    }
+
+    .snow {
+      position: fixed;
+      inset: -100px 0 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.9) 1.5px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,.65) 2px, transparent 2.5px),
+        radial-gradient(circle, rgba(255,255,255,.75) 1px, transparent 1.5px);
+      background-size: 56px 56px, 83px 83px, 39px 39px;
+      background-position: 0 0, 20px 18px, 8px 25px;
+      animation: snowfall 12s linear infinite;
+    }
+
+    @keyframes snowfall {
+      to { transform: translateY(100px); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      position: relative;
+      width: min(720px, 92vw);
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+      box-shadow: 0 28px 70px rgba(7,36,29,.32);
+      backdrop-filter: blur(8px);
+    }
+
+    .copy {
+      position: relative;
+      z-index: 3;
+      padding: 54px 0 54px 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: #ffe4a8;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2.4px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: #ffe4a8;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 360px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 7vw, 82px);
+      line-height: .92;
+      letter-spacing: -3px;
+      text-shadow: 0 5px 18px rgba(14,55,43,.24);
+    }
+
+    h1 span {
+      display: block;
+      color: #ffcf78;
+    }
+
+    .message {
+      max-width: 280px;
+      margin: 20px 0 28px;
+      color: rgba(255,255,255,.82);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 20px;
+      background: var(--cream);
+      color: #225846;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(7,36,29,.18);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(7,36,29,.24);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .scene {
+      position: relative;
+      height: 560px;
+      perspective: 800px;
+    }
+
+    .orb {
+      position: absolute;
+      right: 28px;
+      bottom: 32px;
+      width: 330px;
+      height: 430px;
+      border-radius: 50% 50% 46% 46%;
+      background:
+        radial-gradient(circle at 38% 24%, rgba(255,255,255,.24), transparent 18%),
+        linear-gradient(150deg, #c7ded0 0%, #77a88e 70%, #4d816b 100%);
+      box-shadow: inset -18px -24px 40px rgba(44,94,73,.28), 0 28px 50px rgba(7,36,29,.18);
+    }
+
+    .orb::before {
+      content: "";
+      position: absolute;
+      left: 48%;
+      bottom: -18px;
+      width: 360px;
+      height: 74px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: #f2eee0;
+      box-shadow: 0 12px 20px rgba(7,36,29,.16);
+    }
+
+    .cat {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: 54px;
+      width: 250px;
+      height: 300px;
+      transform: translateX(-50%) rotateY(-5deg);
+      transform-style: preserve-3d;
+      animation: breathe 3.2s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      50% { transform: translateX(-50%) translateY(-5px) rotateY(4deg); }
+    }
+
+    .cat.wink {
+      animation: bounce .55s ease;
+    }
+
+    @keyframes bounce {
+      50% { transform: translateX(-50%) translateY(-18px) rotate(-4deg); }
+    }
+
+    .body {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 210px;
+      height: 205px;
+      transform: translateX(-50%);
+      border-radius: 48% 48% 34% 34%;
+      background:
+        radial-gradient(circle at 38% 20%, #fff4c9 0 9%, transparent 10%),
+        linear-gradient(135deg, #ffc978 0%, var(--cat) 58%, #d98a48 100%);
+      box-shadow: inset -16px -12px 20px rgba(170,100,48,.18), 0 18px 24px rgba(89,72,47,.2);
+    }
+
+    .belly {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      width: 128px;
+      height: 132px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff1c7, #f7c889);
+      opacity: .95;
+    }
+
+    .head {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      top: 22px;
+      width: 220px;
+      height: 196px;
+      transform: translateX(-50%);
+      border-radius: 48% 48% 46% 46%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,.48), transparent 16%),
+        linear-gradient(145deg, #ffd58a 0%, #efa95a 68%, #d98a48 100%);
+      box-shadow: inset -12px -12px 18px rgba(170,100,48,.12), 0 12px 18px rgba(89,72,47,.16);
+    }
+
+    .ear {
+      position: absolute;
+      z-index: -1;
+      top: -32px;
+      width: 82px;
+      height: 90px;
+      background: linear-gradient(145deg, #f1b76b, #dc8f4a);
+      clip-path: polygon(50% 0, 100% 100%, 0 85%);
+      filter: drop-shadow(0 5px 4px rgba(89,72,47,.12));
+    }
+
+    .ear.left { left: 6px; transform: rotate(-12deg); }
+    .ear.right { right: 6px; transform: scaleX(-1) rotate(-12deg); }
+
+    .ear::after {
+      content: "";
+      position: absolute;
+      left: 24%;
+      top: 27%;
+      width: 53%;
+      height: 48%;
+      background: #ef9da0;
+      clip-path: polygon(50% 0, 100% 100%, 0 85%);
+    }
+
+    .muzzle {
+      position: absolute;
+      left: 50%;
+      top: 116px;
+      width: 94px;
+      height: 62px;
+      transform: translateX(-50%);
+      border-radius: 48%;
+      background: #fff0ca;
+    }
+
+    .eye {
+      position: absolute;
+      top: 82px;
+      width: 22px;
+      height: 28px;
+      border-radius: 50%;
+      background: #5a4435;
+      box-shadow: inset 5px 4px 0 rgba(255,255,255,.22);
+      transition: height .15s;
+    }
+
+    .eye.left { left: 48px; }
+    .eye.right { right: 48px; }
+
+    .eye::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      width: 6px;
+      height: 7px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .nose {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 119px;
+      width: 20px;
+      height: 15px;
+      transform: translateX(-50%);
+      border-radius: 50% 50% 55% 55%;
+      background: #9d5c58;
+    }
+
+    .mouth {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 132px;
+      width: 32px;
+      height: 22px;
+      transform: translateX(-50%);
+    }
+
+    .mouth::before,
+    .mouth::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 16px;
+      height: 12px;
+      border-bottom: 3px solid #7d5550;
+      border-radius: 0 0 50% 50%;
+    }
+
+    .mouth::before { left: 0; transform: rotate(8deg); }
+    .mouth::after { right: 0; transform: rotate(-8deg); }
+
+    .cheek {
+      position: absolute;
+      top: 130px;
+      width: 38px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(238,143,145,.58);
+      filter: blur(.2px);
+    }
+
+    .cheek.left { left: 20px; }
+    .cheek.right { right: 20px; }
+
+    .whiskers {
+      position: absolute;
+      top: 138px;
+      width: 52px;
+      height: 32px;
+    }
+
+    .whiskers.left { left: -28px; }
+    .whiskers.right { right: -28px; transform: scaleX(-1); }
+
+    .whiskers i {
+      position: absolute;
+      right: 0;
+      width: 44px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: rgba(96,69,54,.68);
+      transform-origin: right;
+    }
+
+    .whiskers i:nth-child(1) { top: 4px; transform: rotate(8deg); }
+    .whiskers i:nth-child(2) { top: 13px; }
+    .whiskers i:nth-child(3) { top: 22px; transform: rotate(-9deg); }
+
+    .hat {
+      position: absolute;
+      z-index: 8;
+      left: 50%;
+      top: -46px;
+      width: 148px;
+      height: 105px;
+      transform: translateX(-50%) rotate(-7deg);
+      transform-origin: bottom center;
+      animation: hattilt 4s ease-in-out infinite;
+    }
+
+    @keyframes hattilt {
+      50% { transform: translateX(-50%) rotate(-2deg); }
+    }
+
+    .hat-cone {
+      position: absolute;
+      left: 27px;
+      bottom: 12px;
+      width: 100px;
+      height: 86px;
+      border-radius: 85% 12% 46% 12%;
+      background: linear-gradient(135deg, #d94a4a 0%, #b72e36 68%, #8f1d2b 100%);
+      transform: rotate(-18deg) skewY(-5deg);
+      box-shadow: inset 12px 8px 14px rgba(255,255,255,.09);
+    }
+
+    .hat-brim {
+      position: absolute;
+      z-index: 2;
+      left: 6px;
+      bottom: 0;
+      width: 142px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fffaf0;
+      box-shadow: inset -8px -5px 10px #e6dfcd;
+    }
+
+    .pom {
+      position: absolute;
+      z-index: 3;
+      right: -2px;
+      top: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fffaf0;
+      box-shadow: inset -7px -5px 8px #e6dfcd;
+    }
+
+    .scarf {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      bottom: 82px;
+      width: 216px;
+      height: 42px;
+      transform: translateX(-50%);
+      border-radius: 14px;
+      background: repeating-linear-gradient(90deg, #a92130 0 28px, #c73b43 28px 56px);
+      box-shadow: 0 8px 12px rgba(100,53,45,.16);
+    }
+
+    .scarf::after {
+      content: "";
+      position: absolute;
+      right: 20px;
+      top: 26px;
+      width: 52px;
+      height: 76px;
+      border-radius: 6px 6px 20px 20px;
+      background: repeating-linear-gradient(90deg, #a92130 0 18px, #c73b43 18px 36px);
+      transform: rotate(-8deg);
+      clip-path: polygon(0 0,100% 0,92% 100%,52% 86%,0 100%);
+    }
+
+    .paw {
+      position: absolute;
+      z-index: 7;
+      bottom: 4px;
+      width: 64px;
+      height: 42px;
+      border-radius: 60% 60% 44% 44%;
+      background: linear-gradient(145deg, #ffd994, #eaa45e);
+      box-shadow: inset -5px -4px 8px rgba(170,100,48,.12);
+    }
+
+    .paw.left { left: 28px; transform: rotate(-5deg); }
+    .paw.right { right: 28px; transform: rotate(5deg); }
+
+    .lights {
+      position: absolute;
+      z-index: 9;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+
+    .lights.off { opacity: .12; }
+
+    .bulb {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffe39a;
+      box-shadow: 0 0 12px 4px rgba(255,220,126,.72);
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    .bulb:nth-child(1) { left: 42px; top: 72px; }
+    .bulb:nth-child(2) { right: 50px; top: 126px; background:#ef8d91; animation-delay:.4s; }
+    .bulb:nth-child(3) { left: 52px; bottom: 70px; background:#a6d7bc; animation-delay:.8s; }
+    .bulb:nth-child(4) { right: 72px; bottom: 46px; animation-delay:1.1s; }
+
+    @keyframes twinkle {
+      to { opacity: .45; transform: scale(.72); }
+    }
+
+    @media (max-width: 680px) {
+      body { overflow-y: auto; }
+      .page { padding: 14px; }
+      .card {
+        min-height: 700px;
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .copy {
+        padding: 34px 24px 0;
+      }
+      .eyebrow { justify-content: center; }
+      h1 { max-width: none; font-size: clamp(48px, 17vw, 68px); }
+      .message { max-width: 360px; margin-inline: auto; }
+      .scene { height: 430px; }
+      .orb { right: 50%; bottom: 12px; width: 300px; height: 370px; transform: translateX(50%); }
+      .cat { bottom: 30px; transform: translateX(-50%) scale(.86); }
+      @keyframes breathe {
+        50% { transform: translateX(-50%) translateY(-5px) scale(.86) rotateY(4deg); }
+      }
+      @keyframes bounce {
+        50% { transform: translateX(-50%) translateY(-18px) scale(.86) rotate(-4deg); }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+  <main class="page">
+    <section class="card" aria-label="聖誕祝福卡片">
+      <div class="copy">
+        <p class="eyebrow">CHRISTMAS 2026</p>
+        <h1>Meowy <span>Merry!</span></h1>
+        <p class="message">願你的聖誕充滿溫暖、甜點和一點點貓咪的魔法。</p>
+        <button id="wishButton" type="button" aria-pressed="false">點亮聖誕燈</button>
+      </div>
+
+      <div class="scene" aria-label="戴聖誕帽的橘色立體貓咪">
+        <div class="orb"></div>
+        <div class="lights off" id="lights">
+          <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+        </div>
+
+        <div class="cat" id="cat">
+          <div class="body">
+            <div class="belly"></div>
+            <div class="paw left"></div>
+            <div class="paw right"></div>
+          </div>
+          <div class="scarf"></div>
+          <div class="head">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+
+            <div class="hat">
+              <div class="hat-cone"></div>
+              <div class="pom"></div>
+              <div class="hat-brim"></div>
+            </div>
+
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="cheek left"></div>
+            <div class="cheek right"></div>
+            <div class="muzzle"></div>
+            <div class="nose"></div>
+            <div class="mouth"></div>
+            <div class="whiskers left"><i></i><i></i><i></i></div>
+            <div class="whiskers right"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const button = document.getElementById("wishButton");
+    const lights = document.getElementById("lights");
+    const cat = document.getElementById("cat");
+
+    button.addEventListener("click", () => {
+      const isOn = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!isOn));
+      button.textContent = isOn ? "點亮聖誕燈" : "聖誕燈已點亮";
+      lights.classList.toggle("off", isOn);
+      cat.classList.remove("wink");
+      void cat.offsetWidth;
+      cat.classList.add("wink");
+    });
+  </script>
+</body>
+</html>
