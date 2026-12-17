@@ -170,6 +170,43 @@
       color: rgba(255,255,255,.48);
     }
 
+    .accessories {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .accessories-label {
+      grid-column: 1 / -1;
+    }
+
+    .accessory-option {
+      display: flex !important;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      margin: 0;
+      padding: 7px 8px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 10px;
+      background: rgba(255,255,255,.07);
+      color: rgba(255,255,255,.82) !important;
+      font-size: 12px !important;
+      letter-spacing: 0 !important;
+      cursor: pointer;
+    }
+
+    .accessory-option input {
+      width: 14px;
+      height: 14px;
+      accent-color: #ffe0a0;
+      cursor: pointer;
+    }
+
+    .accessory.hidden {
+      display: none;
+    }
+
     button {
       border: 0;
       border-radius: 999px;
@@ -506,6 +543,87 @@
       box-shadow: inset -7px -5px 8px #e6dfcd;
     }
 
+    .reindeer {
+      position: absolute;
+      z-index: 7;
+      left: 50%;
+      top: -68px;
+      width: 238px;
+      height: 88px;
+      transform: translateX(-50%);
+    }
+
+    .reindeer-band {
+      position: absolute;
+      left: 12px;
+      top: 48px;
+      width: 214px;
+      height: 34px;
+      border: 8px solid #6f4a38;
+      border-bottom: 0;
+      border-radius: 50% 50% 0 0;
+      background: transparent;
+    }
+
+    .reindeer-ear {
+      position: absolute;
+      z-index: 2;
+      top: 20px;
+      width: 66px;
+      height: 28px;
+      border-radius: 100% 20% 100% 20%;
+      background: #a9784f;
+      box-shadow: inset 0 -7px 8px #79563d;
+    }
+
+    .reindeer-ear.left { left: -2px; transform: rotate(18deg); }
+    .reindeer-ear.right { right: -2px; transform: scaleX(-1) rotate(18deg); }
+
+    .antler {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      width: 52px;
+      height: 62px;
+      border-left: 7px solid #79563d;
+      border-radius: 50%;
+    }
+
+    .antler.left { left: 34px; transform: rotate(-14deg); }
+    .antler.right { right: 34px; transform: scaleX(-1) rotate(-14deg); }
+
+    .antler::before,
+    .antler::after {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 7px;
+      border-radius: 6px;
+      background: #79563d;
+      transform-origin: left;
+    }
+
+    .antler::before { left: -2px; top: 23px; transform: rotate(-42deg); }
+    .antler::after { left: 1px; top: 43px; transform: rotate(-28deg); }
+
+    .star {
+      position: absolute;
+      z-index: 10;
+      right: 18px;
+      top: 108px;
+      width: 54px;
+      height: 54px;
+      background: #ffd76a;
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+      filter: drop-shadow(0 5px 7px rgba(121,74,35,.24));
+      transform: rotate(8deg);
+      animation: starTwinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes starTwinkle {
+      to { transform: rotate(-8deg) scale(.82); }
+    }
+
     .scarf {
       position: absolute;
       z-index: 6;
@@ -530,6 +648,51 @@
       background: repeating-linear-gradient(90deg, #a92130 0 18px, #c73b43 18px 36px);
       transform: rotate(-8deg);
       clip-path: polygon(0 0,100% 0,92% 100%,52% 86%,0 100%);
+    }
+
+    .bow {
+      position: absolute;
+      z-index: 7;
+      left: 50%;
+      bottom: 112px;
+      width: 86px;
+      height: 62px;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 6px 5px rgba(95,49,50,.18));
+    }
+
+    .bow::before,
+    .bow::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      width: 38px;
+      height: 34px;
+      background: linear-gradient(145deg, #eb6668, #b92f3d);
+    }
+
+    .bow::before {
+      left: 2px;
+      border-radius: 70% 24% 24% 70%;
+      transform: rotate(8deg);
+    }
+
+    .bow::after {
+      right: 2px;
+      border-radius: 24% 70% 70% 24%;
+      transform: rotate(-8deg);
+    }
+
+    .bow-knot {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 9px;
+      width: 24px;
+      height: 24px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: #a62131;
     }
 
     .paw {
@@ -619,6 +782,14 @@
             賀卡內容
             <textarea id="messageInput" maxlength="120" placeholder="寫下你的聖誕祝福">願你的聖誕充滿溫暖、甜點和一點點貓咪的魔法。</textarea>
           </label>
+          <div class="accessories" aria-label="貓咪配件">
+            <span class="accessories-label">貓咪配件</span>
+            <label class="accessory-option"><input type="checkbox" data-accessory="hat" checked />聖誕帽</label>
+            <label class="accessory-option"><input type="checkbox" data-accessory="reindeer" />馴鹿耳朵</label>
+            <label class="accessory-option"><input type="checkbox" data-accessory="star" />星星</label>
+            <label class="accessory-option"><input type="checkbox" data-accessory="bow" />蝴蝶結</label>
+            <label class="accessory-option"><input type="checkbox" data-accessory="scarf" checked />圍巾</label>
+          </div>
         </div>
         <button id="wishButton" type="button" aria-pressed="false">點亮聖誕燈</button>
       </div>
@@ -638,12 +809,22 @@
             <div class="paw right"></div>
           </div>
           <div class="tail"></div>
-          <div class="scarf"></div>
+          <div class="scarf accessory" data-accessory="scarf"></div>
+          <div class="bow accessory hidden" data-accessory="bow"><span class="bow-knot"></span></div>
+          <div class="star accessory hidden" data-accessory="star"></div>
           <div class="head">
             <div class="ear left"></div>
             <div class="ear right"></div>
 
-            <div class="hat">
+            <div class="reindeer accessory hidden" data-accessory="reindeer">
+              <div class="antler left"></div>
+              <div class="antler right"></div>
+              <div class="reindeer-ear left"></div>
+              <div class="reindeer-ear right"></div>
+              <div class="reindeer-band"></div>
+            </div>
+
+            <div class="hat accessory" data-accessory="hat">
               <div class="hat-cone"></div>
               <div class="pom"></div>
               <div class="hat-brim"></div>
@@ -689,6 +870,17 @@
 
     messageInput.addEventListener("input", () => {
       messagePreview.textContent = messageInput.value.trim() || "寫下你的聖誕祝福";
+    });
+
+    document.querySelectorAll("[data-accessory]").forEach((element) => {
+      if (element.matches('input[type="checkbox"]')) {
+        element.addEventListener("change", () => {
+          const accessoryName = element.dataset.accessory;
+          document.querySelectorAll(`.cat [data-accessory="${accessoryName}"]`).forEach((accessory) => {
+            accessory.classList.toggle("hidden", !element.checked);
+          });
+        });
+      }
     });
 
     button.addEventListener("click", () => {
