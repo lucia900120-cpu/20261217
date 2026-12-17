@@ -119,6 +119,57 @@
       line-height: 1.7;
     }
 
+    .card-editor {
+      width: 280px;
+      display: grid;
+      gap: 7px;
+      margin-top: -8px;
+    }
+
+    .card-editor label {
+      display: grid;
+      gap: 5px;
+      color: rgba(255,255,255,.76);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .card-editor input,
+    .card-editor textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 12px;
+      outline: none;
+      background: rgba(255,255,255,.11);
+      color: #fff;
+      font: inherit;
+      transition: border-color .2s, background .2s;
+    }
+
+    .card-editor input {
+      height: 38px;
+      padding: 0 11px;
+    }
+
+    .card-editor textarea {
+      height: 58px;
+      resize: none;
+      padding: 9px 11px;
+      line-height: 1.35;
+    }
+
+    .card-editor input:focus,
+    .card-editor textarea:focus {
+      border-color: #ffe0a0;
+      background: rgba(255,255,255,.17);
+    }
+
+    .card-editor input::placeholder,
+    .card-editor textarea::placeholder {
+      color: rgba(255,255,255,.48);
+    }
+
     button {
       border: 0;
       border-radius: 999px;
@@ -131,6 +182,7 @@
       box-shadow: 0 8px 18px rgba(7,36,29,.18);
       cursor: pointer;
       transition: transform .2s, box-shadow .2s;
+      margin-top: 10px;
     }
 
     button:hover {
@@ -202,14 +254,43 @@
       position: absolute;
       left: 50%;
       bottom: 0;
-      width: 210px;
-      height: 205px;
+      width: 190px;
+      height: 188px;
       transform: translateX(-50%);
-      border-radius: 48% 48% 34% 34%;
+      border-radius: 62% 62% 42% 42%;
       background:
         radial-gradient(circle at 38% 20%, #fff4c9 0 9%, transparent 10%),
         linear-gradient(135deg, #ffc978 0%, var(--cat) 58%, #d98a48 100%);
       box-shadow: inset -16px -12px 20px rgba(170,100,48,.18), 0 18px 24px rgba(89,72,47,.2);
+    }
+
+    .hind-leg {
+      position: absolute;
+      z-index: -1;
+      bottom: 2px;
+      width: 86px;
+      height: 112px;
+      border-radius: 72% 72% 44% 44%;
+      background: linear-gradient(145deg, #ffd58a, #e79a51);
+      box-shadow: inset -8px -8px 12px rgba(170,100,48,.12);
+    }
+
+    .hind-leg.left { left: 10px; transform: rotate(8deg); }
+    .hind-leg.right { right: 10px; transform: rotate(-8deg); }
+
+    .tail {
+      position: absolute;
+      z-index: 1;
+      right: -28px;
+      bottom: 55px;
+      width: 118px;
+      height: 50px;
+      border: 22px solid #e99f56;
+      border-left: 0;
+      border-bottom-color: transparent;
+      border-radius: 0 55px 55px 0;
+      transform: rotate(24deg);
+      filter: drop-shadow(5px 7px 5px rgba(89,72,47,.12));
     }
 
     .belly {
@@ -229,8 +310,8 @@
       z-index: 4;
       left: 50%;
       top: 22px;
-      width: 220px;
-      height: 196px;
+      width: 204px;
+      height: 182px;
       transform: translateX(-50%);
       border-radius: 48% 48% 46% 46%;
       background:
@@ -508,6 +589,7 @@
       .eyebrow { justify-content: center; }
       h1 { max-width: none; font-size: clamp(48px, 17vw, 68px); }
       .message { max-width: 360px; margin-inline: auto; }
+      .card-editor { width: min(360px, 100%); margin: 0 auto; }
       .scene { height: 430px; }
       .orb { right: 50%; bottom: 12px; width: 300px; height: 370px; transform: translateX(50%); }
       .cat { bottom: 30px; transform: translateX(-50%) scale(.86); }
@@ -526,8 +608,18 @@
     <section class="card" aria-label="聖誕祝福卡片">
       <div class="copy">
         <p class="eyebrow">CHRISTMAS 2026</p>
-        <h1>Meowy <span>Merry!</span></h1>
-        <p class="message">願你的聖誕充滿溫暖、甜點和一點點貓咪的魔法。</p>
+        <h1><span id="titleFirst" style="display:inline">Meowy</span> <span id="titleSecond">Merry!</span></h1>
+        <p class="message" id="messagePreview">願你的聖誕充滿溫暖、甜點和一點點貓咪的魔法。</p>
+        <div class="card-editor" aria-label="賀卡內容編輯">
+          <label>
+            標題
+            <input id="titleInput" type="text" maxlength="36" value="Meowy Merry!" placeholder="輸入賀卡標題" />
+          </label>
+          <label>
+            賀卡內容
+            <textarea id="messageInput" maxlength="120" placeholder="寫下你的聖誕祝福">願你的聖誕充滿溫暖、甜點和一點點貓咪的魔法。</textarea>
+          </label>
+        </div>
         <button id="wishButton" type="button" aria-pressed="false">點亮聖誕燈</button>
       </div>
 
@@ -540,9 +632,12 @@
         <div class="cat" id="cat">
           <div class="body">
             <div class="belly"></div>
+            <div class="hind-leg left"></div>
+            <div class="hind-leg right"></div>
             <div class="paw left"></div>
             <div class="paw right"></div>
           </div>
+          <div class="tail"></div>
           <div class="scarf"></div>
           <div class="head">
             <div class="ear left"></div>
@@ -573,6 +668,28 @@
     const button = document.getElementById("wishButton");
     const lights = document.getElementById("lights");
     const cat = document.getElementById("cat");
+    const titleInput = document.getElementById("titleInput");
+    const titleFirst = document.getElementById("titleFirst");
+    const titleSecond = document.getElementById("titleSecond");
+    const messageInput = document.getElementById("messageInput");
+    const messagePreview = document.getElementById("messagePreview");
+
+    titleInput.addEventListener("input", () => {
+      const words = titleInput.value.trim().split(/\s+/).filter(Boolean);
+      if (words.length === 0) {
+        titleFirst.textContent = "";
+        titleSecond.textContent = "";
+        return;
+      }
+
+      titleFirst.textContent = words[0];
+      titleFirst.style.display = "inline";
+      titleSecond.textContent = words.slice(1).join(" ");
+    });
+
+    messageInput.addEventListener("input", () => {
+      messagePreview.textContent = messageInput.value.trim() || "寫下你的聖誕祝福";
+    });
 
     button.addEventListener("click", () => {
       const isOn = button.getAttribute("aria-pressed") === "true";
