@@ -60,7 +60,7 @@
     .card {
       position: relative;
       width: min(720px, 92vw);
-      min-height: 560px;
+      min-height: 620px;
       display: grid;
       grid-template-columns: 1fr 1.05fr;
       align-items: center;
@@ -75,7 +75,7 @@
     .copy {
       position: relative;
       z-index: 3;
-      padding: 54px 0 54px 54px;
+      padding: 40px 0 40px 54px;
     }
 
     .eyebrow {
@@ -233,7 +233,7 @@
 
     .scene {
       position: relative;
-      height: 560px;
+      height: 620px;
       perspective: 800px;
     }
 
@@ -317,17 +317,13 @@
 
     .tail {
       position: absolute;
-      z-index: 1;
-      right: -28px;
-      bottom: 55px;
-      width: 118px;
-      height: 50px;
-      border: 22px solid #e99f56;
-      border-left: 0;
-      border-bottom-color: transparent;
-      border-radius: 0 55px 55px 0;
-      transform: rotate(24deg);
-      filter: drop-shadow(5px 7px 5px rgba(89,72,47,.12));
+      z-index: 0;
+      right: -56px;
+      bottom: 18px;
+      width: 138px;
+      height: 178px;
+      overflow: visible;
+      filter: drop-shadow(7px 8px 5px rgba(89,72,47,.14));
     }
 
     .belly {
@@ -543,68 +539,64 @@
       box-shadow: inset -7px -5px 8px #e6dfcd;
     }
 
-    .reindeer {
+    .gift {
       position: absolute;
-      z-index: 7;
+      z-index: 9;
+      right: -64px;
+      bottom: 18px;
+      width: 82px;
+      height: 76px;
+      filter: drop-shadow(0 10px 8px rgba(89,72,47,.18));
+    }
+
+    .gift-box {
+      position: absolute;
+      left: 7px;
+      bottom: 0;
+      width: 68px;
+      height: 55px;
+      border-radius: 6px 6px 10px 10px;
+      background:
+        linear-gradient(90deg, transparent 42%, #f6d778 42% 58%, transparent 58%),
+        linear-gradient(145deg, #df5a61, #ad2637);
+      box-shadow: inset -7px -5px 10px rgba(100,31,38,.14);
+    }
+
+    .gift-lid {
+      position: absolute;
+      z-index: 2;
+      left: 2px;
+      top: 12px;
+      width: 78px;
+      height: 18px;
+      border-radius: 5px;
+      background:
+        linear-gradient(90deg, transparent 42%, #f6d778 42% 58%, transparent 58%),
+        #c8434c;
+    }
+
+    .gift-bow {
+      position: absolute;
+      z-index: 3;
       left: 50%;
-      top: -68px;
-      width: 238px;
-      height: 88px;
+      top: 0;
+      width: 52px;
+      height: 22px;
       transform: translateX(-50%);
     }
 
-    .reindeer-band {
-      position: absolute;
-      left: 12px;
-      top: 48px;
-      width: 214px;
-      height: 34px;
-      border: 8px solid #6f4a38;
-      border-bottom: 0;
-      border-radius: 50% 50% 0 0;
-      background: transparent;
-    }
-
-    .reindeer-ear {
-      position: absolute;
-      z-index: 2;
-      top: 20px;
-      width: 66px;
-      height: 28px;
-      border-radius: 100% 20% 100% 20%;
-      background: #a9784f;
-      box-shadow: inset 0 -7px 8px #79563d;
-    }
-
-    .reindeer-ear.left { left: -2px; transform: rotate(18deg); }
-    .reindeer-ear.right { right: -2px; transform: scaleX(-1) rotate(18deg); }
-
-    .antler {
-      position: absolute;
-      z-index: 1;
-      top: 0;
-      width: 52px;
-      height: 62px;
-      border-left: 7px solid #79563d;
-      border-radius: 50%;
-    }
-
-    .antler.left { left: 34px; transform: rotate(-14deg); }
-    .antler.right { right: 34px; transform: scaleX(-1) rotate(-14deg); }
-
-    .antler::before,
-    .antler::after {
+    .gift-bow::before,
+    .gift-bow::after {
       content: "";
       position: absolute;
-      width: 28px;
-      height: 7px;
-      border-radius: 6px;
-      background: #79563d;
-      transform-origin: left;
+      top: 2px;
+      width: 25px;
+      height: 18px;
+      background: #f6d778;
     }
 
-    .antler::before { left: -2px; top: 23px; transform: rotate(-42deg); }
-    .antler::after { left: 1px; top: 43px; transform: rotate(-28deg); }
+    .gift-bow::before { left: 2px; border-radius: 80% 20% 20% 80%; transform: rotate(12deg); }
+    .gift-bow::after { right: 2px; border-radius: 20% 80% 80% 20%; transform: rotate(-12deg); }
 
     .star {
       position: absolute;
@@ -785,7 +777,7 @@
           <div class="accessories" aria-label="貓咪配件">
             <span class="accessories-label">貓咪配件</span>
             <label class="accessory-option"><input type="checkbox" data-accessory="hat" checked />聖誕帽</label>
-            <label class="accessory-option"><input type="checkbox" data-accessory="reindeer" />馴鹿耳朵</label>
+            <label class="accessory-option"><input type="checkbox" data-accessory="gift" />禮物盒</label>
             <label class="accessory-option"><input type="checkbox" data-accessory="star" />星星</label>
             <label class="accessory-option"><input type="checkbox" data-accessory="bow" />蝴蝶結</label>
             <label class="accessory-option"><input type="checkbox" data-accessory="scarf" checked />圍巾</label>
@@ -808,21 +800,25 @@
             <div class="paw left"></div>
             <div class="paw right"></div>
           </div>
-          <div class="tail"></div>
+          <svg class="tail" viewBox="0 0 138 178" aria-hidden="true">
+            <path d="M20 168 C5 130 20 92 58 82 C95 72 124 40 104 16 C92 2 72 8 66 24"
+              fill="none"
+              stroke="#e99f56"
+              stroke-width="24"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+          </svg>
           <div class="scarf accessory" data-accessory="scarf"></div>
           <div class="bow accessory hidden" data-accessory="bow"><span class="bow-knot"></span></div>
           <div class="star accessory hidden" data-accessory="star"></div>
+          <div class="gift accessory hidden" data-accessory="gift">
+            <div class="gift-bow"></div>
+            <div class="gift-lid"></div>
+            <div class="gift-box"></div>
+          </div>
           <div class="head">
             <div class="ear left"></div>
             <div class="ear right"></div>
-
-            <div class="reindeer accessory hidden" data-accessory="reindeer">
-              <div class="antler left"></div>
-              <div class="antler right"></div>
-              <div class="reindeer-ear left"></div>
-              <div class="reindeer-ear right"></div>
-              <div class="reindeer-band"></div>
-            </div>
 
             <div class="hat accessory" data-accessory="hat">
               <div class="hat-cone"></div>
